@@ -1,4 +1,3 @@
-
 /* Loai Taxi seasonal popup: Santa video floating over the site. Self-contained (needs /promo.mp4). */
 (function () {
   'use strict';
@@ -61,23 +60,23 @@
   function show() {
     if (shown || closed) return; shown = true; clearTimeout(giveUp);
     try { if (!qs) sessionStorage.setItem('loai_promo_seen', '1'); } catch (e) {}
-    document.body.appendChild(ov); size(); draw(0);
+    size(); draw(0);
     requestAnimationFrame(function () { ov.style.opacity = '1'; });
-    var p = v.play(); if (p && p.catch) p.catch(function () { close(false); });
     raf = requestAnimationFrame(loop);
+  }
+  var giveUp;
+  function init() {
+    giveUp = setTimeout(function () { if (!shown) close(false); }, 12000);   // slow connection: skip silently
+    document.body.appendChild(ov); size();
     x.addEventListener('click', function () { close(); });
     sb.addEventListener('click', function () { soundOn = !soundOn; v.muted = !soundOn; v.volume = vol; icon(soundOn); sl.style.display = 'none'; rg.style.display = soundOn ? 'block' : 'none'; });
     rg.addEventListener('input', function () { vol = rg.value / 100; v.volume = vol; });
     document.addEventListener('keydown', onKey);
     window.addEventListener('resize', function () { if (!closed) size(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) close(false); });
-  }
-  var giveUp;
-  function init() {
-    giveUp = setTimeout(function () { closed = true; }, 9000);   // slow connection: skip silently
-    v.addEventListener('canplaythrough', function () { setTimeout(show, qs ? 100 : 1800); }, { once: true });
-    v.addEventListener('error', function () { closed = true; });
-    v.load();
+    v.addEventListener('playing', function () { show(); }, { once: true });
+    v.addEventListener('error', function () { close(false); });
+    var p = v.play(); if (p && p.catch) p.catch(function () { close(false); });
   }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
   window.__promoVideo = v;
