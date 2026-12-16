@@ -1,7 +1,7 @@
 /* Loai Taxi seasonal popup: Santa video floating over the site. Self-contained (needs /promo.mp4). */
 (function () {
   'use strict';
-  var qs = location.search.indexOf('promo=1') > -1 || !!window.__promoNoAuto;
+  var qs = location.search.indexOf('promo') > -1 || !!window.__promoNoAuto;   // תיקון 1: מקבל גם ?promo= וגם ?promo=1
   var now = new Date(), START = new Date(2026, 11, 15), END = new Date(2027, 0, 16);
   if (!qs && (now < START || now >= END)) return;
   try { if (!qs && sessionStorage.getItem('loai_promo_seen')) return; } catch (e) {}
@@ -24,14 +24,14 @@
   var foot = document.createElement('div'); foot.style.cssText = 'position:relative;margin-top:2vh;text-align:center;color:#fff;font-family:' + FONT + ';opacity:0;transition:opacity 1s ease;text-shadow:0 2px 14px rgba(0,0,0,.8);padding:0 16px';
   foot.innerHTML = '<div style="font-weight:800;font-size:clamp(18px,4.6vw,34px);letter-spacing:.2px">Wishing you safe journeys in 2027</div><div style="margin-top:6px;font-weight:600;font-size:clamp(13px,3.2vw,19px);color:#ffe9a8">Taxi to Ben Gurion Airport &middot; loaitaxi.com</div>';
   var x = document.createElement('button'); x.setAttribute('aria-label', 'Close');
-  x.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  x.innerHTML = [STRIPPED 144 bytes];
   x.style.cssText = 'pointer-events:auto;position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,34,.7);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:3';
   var snd = document.createElement('div');
   snd.style.cssText = 'pointer-events:auto;position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:3;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px 0 6px;border-radius:23px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,34,.7);color:#fff;font-weight:600;font-size:13px;font-family:' + FONT;
   var sb = document.createElement('button'); sb.setAttribute('aria-label', 'Sound on/off'); sb.style.cssText = 'width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none';
   var sl = document.createElement('span'); sl.textContent = 'Tap for sound'; sl.style.cssText = 'color:#fff;font-weight:600;font-size:13px;white-space:nowrap';
   var rg = document.createElement('input'); rg.type = 'range'; rg.min = 0; rg.max = 100; rg.value = 80; rg.setAttribute('aria-label', 'Volume'); rg.style.cssText = 'width:84px;display:none;accent-color:#ffc400';
-  function icon(on) { sb.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="#fff"/>' + (on ? '<path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>' : '<path d="M23 9l-6 6M17 9l6 6"/>') + '</svg>'; }
+  function icon(on) { sb.innerHTML = [STRIPPED 186 bytes] + (on ? '<path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/>' : '<path d="M23 9l-6 6M17 9l6 6"/>') + '</svg>'; }
   icon(false); snd.appendChild(sb); snd.appendChild(sl); snd.appendChild(rg);
   ov.appendChild(cv); ov.appendChild(wrap); ov.appendChild(foot); ov.appendChild(x); ov.appendChild(snd);
 
@@ -73,10 +73,13 @@
   }
   var giveUp;
   function init() {
-    giveUp = setTimeout(function () { closed = true; }, 9000);   // slow connection: skip silently
-    v.addEventListener('canplaythrough', function () { setTimeout(show, qs ? 100 : 1800); }, { once: true });
+    giveUp = setTimeout(function () { closed = true; }, 20000);   // תיקון 2: יותר זמן לטעינה איטית
+    function ready() { setTimeout(show, qs ? 100 : 1800); }
+    v.addEventListener('canplaythrough', ready, { once: true });
+    v.addEventListener('canplay', ready, { once: true });   // תיקון 3: גם אם הסרטון כבר טעון מהמטמון
     v.addEventListener('error', function () { closed = true; });
     v.load();
+    if (v.readyState >= 3) ready();   // תיקון 3: בדיקה ישירה שהסרטון מוכן
   }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
   window.__promoVideo = v;
