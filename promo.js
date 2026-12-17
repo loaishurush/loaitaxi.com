@@ -14,11 +14,11 @@
 
   var ov = document.createElement('div');
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Season greetings from Loai Taxi');
-  ov.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483000;opacity:0;transition:opacity .9s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(8,14,40,.80),rgba(3,5,18,.90))';
+  ov.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483000;opacity:0;transition:opacity .9s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(6,10,32,.95),rgba(2,4,14,.97))';
   var cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
-  var wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;pointer-events:none;max-width:none;width:' + (PORT ? 'min(100vw,calc(92vh*0.5621))' : 'min(118vw,1100px,138vh)');
+  var wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;pointer-events:none;max-width:none;width:' + (PORT ? 'min(100vw,calc(92vh*0.5621))' : 'min(100vw,1100px,138vh)');
   var v = document.createElement('video'); v.src = SRC; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
-  var MK = PORT ? 'linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)' : 'radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)';
+  var MK = PORT ? 'linear-gradient(to right,transparent,#000 8%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)' : 'linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent)';
   v.style.cssText = 'display:block;width:100%;height:auto;-webkit-mask-image:' + MK + ';mask-image:' + MK + ';-webkit-mask-composite:source-in;mask-composite:intersect';
   wrap.appendChild(v);
   var foot = document.createElement('div'); foot.style.cssText = 'position:relative;margin-top:2vh;text-align:center;color:#fff;font-family:' + FONT + ';opacity:0;transition:opacity 1s ease;text-shadow:0 2px 14px rgba(0,0,0,.8);padding:0 16px';
@@ -51,8 +51,8 @@
   function onKey(e) { if (e.key === 'Escape') close(); }
   function loop(ts) {
     if (closed) return; if (!t0) t0 = ts; var t = (ts - t0) / 1000; draw(t);
-    var tf = PORT ? 14.0 : 14.2;
-    if (!PORT && t > 11.2) foot.style.opacity = '1';
+    var tf = PORT ? 14.0 : 18.9;
+    if (!PORT && t > 15.8) foot.style.opacity = '1';
     if (t > tf + 1.0) { close(); return; }
     if (t > tf && ov.style.opacity !== '0') ov.style.opacity = '0';
     raf = requestAnimationFrame(loop);
